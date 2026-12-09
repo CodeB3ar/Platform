@@ -4,3 +4,7 @@
 
 # macOS
 .DS_Store
+
+# Web build tools and output
+.tools/
+web/
