@@ -1,8 +1,9 @@
-[gd_scene format=3 uid="uid://d4cxq3lqf46lp"]
+[gd_scene format=4 uid="uid://d4cxq3lqf46lp"]
 
 [ext_resource type="TileSet" uid="uid://djtfgi4228y0f" path="res://assets/1bit_tileset.tres" id="1_wtcfe"]
 
 [node name="Node2D" type="Node2D" unique_id=416416654]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=861621803]
+tile_map_data = PackedByteArray("AAAMABIAAAAPAAUAAAANABIAAAAQAAUAAAAOABIAAAARAAUAAAAOABMAAAARAAYAAAAMABMAAAAPAAYAAAAMABQAAAAPAAcAAAAOABQAAAARAAcAAAANABQAAAAQAAcAAAA=")
 tile_set = ExtResource("1_wtcfe")

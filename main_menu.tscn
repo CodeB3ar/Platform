@@ -1,16 +1,40 @@
-[gd_scene format=3 uid="uid://bxtyfo1fbee7j"]
+[gd_scene load_steps=14 format=3 uid="uid://bxtyfo1fbee7j"]
 
 [ext_resource type="Script" uid="uid://44ktlxkrq8la" path="res://main_menu.gd" id="1_7vrkn"]
-[ext_resource type="Texture2D" uid="uid://bgmeq13mh1okl" path="res://assets/main_menu_bg.png" id="1_bg"]
-[ext_resource type="VideoStream" path="res://assets/menu_loop.ogv" id="2_video"]
+[ext_resource type="Texture2D" path="res://assets/menu_bg.png" id="1_bg"]
+[ext_resource type="FontFile" path="res://assets/PressStart2P-Regular.ttf" id="3_font"]
+[ext_resource type="Texture2D" path="res://assets/island_forest.png" id="4_forest"]
+[ext_resource type="Texture2D" path="res://assets/island_dungeon.png" id="5_dungeon"]
+[ext_resource type="Texture2D" path="res://assets/island_cave.png" id="6_cave"]
+[ext_resource type="Texture2D" path="res://assets/island_ruins.png" id="7_ruins"]
+[ext_resource type="SpriteFrames" path="res://Sprites/player_frames.tres" id="8_frames"]
+[ext_resource type="Script" uid="uid://4bfmv0t0awhp" path="res://menu_player.gd" id="9_player_script"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ac1mk"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pressed"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_credits_normal"]
 bg_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 14
-corner_radius_top_right = 14
-corner_radius_bottom_right = 14
-corner_radius_bottom_left = 14
-shadow_size = 5
+border_width_left = 4
+border_width_top = 4
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_credits_hover"]
+bg_color = Color(0.86, 0.86, 0.86, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
 
 [node name="MainMenu" type="Control" unique_id=2125409557]
 layout_mode = 3
@@ -32,18 +56,38 @@ mouse_filter = 2
 texture = ExtResource("1_bg")
 expand_mode = 1
 
-[node name="Video" type="VideoStreamPlayer" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-stream = ExtResource("2_video")
-autoplay = true
-loop = true
-expand = true
+[node name="IslandTopLeft" type="Sprite2D" parent="."]
+position = Vector2(46, 104)
+modulate = Color(1, 1, 1, 0.75)
+texture = ExtResource("4_forest")
+centered = false
+
+[node name="IslandTopRight" type="Sprite2D" parent="."]
+position = Vector2(974, 134)
+modulate = Color(1, 1, 1, 0.75)
+texture = ExtResource("5_dungeon")
+centered = false
+
+[node name="IslandBottomLeft" type="Sprite2D" parent="."]
+position = Vector2(80, 532)
+modulate = Color(1, 1, 1, 0.75)
+texture = ExtResource("6_cave")
+centered = false
+
+[node name="IslandBottomRight" type="Sprite2D" parent="."]
+position = Vector2(942, 560)
+modulate = Color(1, 1, 1, 0.75)
+texture = ExtResource("7_ruins")
+centered = false
+
+[node name="Player" type="Node2D" parent="."]
+position = Vector2(208, 550)
+scale = Vector2(3, 3)
+script = ExtResource("9_player_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+sprite_frames = ExtResource("8_frames")
+autoplay = "walk"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1000890230]
 layout_mode = 1
@@ -64,24 +108,42 @@ theme_override_constants/separation = 30
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxFlat_ac1mk")
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_credits_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_credits_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "Begin"
 
 [node name="Button2" type="Button" parent="VBoxContainer" unique_id=1232048803]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxFlat_ac1mk")
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_credits_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_credits_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "Credits"
 
 [node name="Button3" type="Button" parent="VBoxContainer" unique_id=488323725]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxFlat_ac1mk")
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_credits_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_credits_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "Quit"
 
 [connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_start_pressed"]
