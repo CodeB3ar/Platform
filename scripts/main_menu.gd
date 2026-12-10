@@ -30,12 +30,11 @@ func _process(delta: float) -> void:
 
 
 func _on_start_pressed() -> void:
-	get_tree().change_scene_to_file("res://node_2d.tscn"
-	) # Replace with function body.
+	get_tree().change_scene_to_file("res://scenes/node_2d.tscn") # Replace with function body.
 
 
 func _on_creds_pressed() -> void:
-	get_tree().change_scene_to_file("res://Credits.tscn")# Replace with function body.
+	get_tree().change_scene_to_file("res://scenes/Credits.tscn") # Replace with function body.
 
 
 func _on_exit_pressed() -> void:

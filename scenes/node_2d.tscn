@@ -1,9 +1,13 @@
 [gd_scene format=4 uid="uid://d4cxq3lqf46lp"]
 
 [ext_resource type="TileSet" uid="uid://djtfgi4228y0f" path="res://assets/1bit_tileset.tres" id="1_wtcfe"]
+[ext_resource type="PackedScene" uid="uid://wkcam2kuolhf" path="res://scenes/player.tscn" id="2_player"]
 
 [node name="Node2D" type="Node2D" unique_id=416416654]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=861621803]
 tile_map_data = PackedByteArray("AAAMABIAAAAPAAUAAAANABIAAAAQAAUAAAAOABIAAAARAAUAAAAOABMAAAARAAYAAAAMABMAAAAPAAYAAAAMABQAAAAPAAcAAAAOABQAAAARAAcAAAANABQAAAAQAAcAAAA=")
 tile_set = ExtResource("1_wtcfe")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(216, 240)
