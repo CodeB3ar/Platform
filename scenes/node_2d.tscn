@@ -1,13 +1,100 @@
 [gd_scene format=4 uid="uid://d4cxq3lqf46lp"]
 
-[ext_resource type="TileSet" uid="uid://djtfgi4228y0f" path="res://assets/1bit_tileset.tres" id="1_wtcfe"]
-[ext_resource type="PackedScene" uid="uid://wkcam2kuolhf" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="TileSet" uid="uid://djtfgi4228y0f" path="res://assets/1bit_tileset.tres" id="1_hh0fu"]
+[ext_resource type="PackedScene" uid="uid://wkcam2kuolhf" path="res://scenes/player.tscn" id="4_08kqv"]
+[ext_resource type="PackedScene" path="res://scenes/touch_controls.tscn" id="6_hsdmi"]
+[ext_resource type="PackedScene" path="res://scenes/card_reveal.tscn" id="7_ifa78"]
+[ext_resource type="Script" uid="uid://dyrj8v01rtxuh" path="res://scripts/run_marker.gd" id="8_runner"]
+[ext_resource type="Texture2D" uid="uid://c2cpt6kncln6k" path="res://player/player_idle_0.png" id="9_idle"]
+[ext_resource type="FontFile" uid="uid://dqx7c2q1y7m3f" path="res://assets/PressStart2P-Regular.ttf" id="10_font"]
+[ext_resource type="Script" uid="uid://cfypl7pguu27m" path="res://scripts/test_button.gd" id="11_test"]
+[ext_resource type="Script" uid="uid://blmwfsbtyt5qn" path="res://scripts/auto_play.gd" id="12_auto"]
 
-[node name="Node2D" type="Node2D" unique_id=416416654]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_test"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=861621803]
-tile_map_data = PackedByteArray("AAAMABIAAAAPAAUAAAANABIAAAAQAAUAAAAOABIAAAARAAUAAAAOABMAAAARAAYAAAAMABMAAAAPAAYAAAAMABQAAAAPAAcAAAAOABQAAAARAAcAAAANABQAAAAQAAcAAAA=")
-tile_set = ExtResource("1_wtcfe")
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_test"]
 
-[node name="Player" parent="." instance=ExtResource("2_player")]
-position = Vector2(216, 240)
+[node name="Level" type="Node2D" unique_id=695383508]
+
+[node name="Terrain" type="TileMapLayer" parent="." unique_id=724660745]
+position = Vector2(-2, -2)
+tile_map_data = PackedByteArray("AAADABgAAAALAAkAAAAEABgAAAALAAkAAAACABgAAAAKAAkAAAAFABgAAAALAAkAAAAGABkAAAAMAAoAAAAGABgAAAAMAAkAAAAGABoAAAAMAAsAAAAFABoAAAALAAsAAAAEABsAAAAMAAsAAAADABsAAAAKAAsAAAACABoAAAAKAAsAAAACABkAAAAKAAoAAAAFABcAAAANAAEAAAACABcAAAAQAAEAAAAIABgAAAAEAAIAAAAJABgAAAAFAAIAAAAKABgAAAAGAAIAAAAIABcAAAAEAAEAAAAJABcAAAAFAAEAAAAKABcAAAAGAAEAAAAJABYAAAAFAAAAAAAJABUAAAADAAEAAAAJABQAAAADAAEAAAAJABMAAAADAAEAAAAJABEAAAADAAEAAAAJABIAAAADAAEAAAAMABkAAAAEAAMAAAANABkAAAAFAAMAAAAOABkAAAAGAAMAAAARABoAAAAEAAMAAAASABoAAAAFAAMAAAATABoAAAAGAAMAAAAVABkAAAAEAAMAAAAWABkAAAAFAAMAAAAXABkAAAAGAAMAAAAbABoAAAAQAAkAAAAaABoAAAAPAAkAAAAcABoAAAAQAAkAAAAfABoAAAARAAkAAAAfABsAAAARAAoAAAAdABoAAAAQAAkAAAAeABoAAAAQAAkAAAAaABsAAAAPAAoAAAAaABwAAAAPAAsAAAAbAB0AAAAPAAoAAAAcAB4AAAAQAAsAAAAbAB4AAAAPAAsAAAAdAB4AAAARAAsAAAAeAB0AAAARAAsAAAAfABwAAAARAAsAAAAbABkAAAAGAAkAAAAhABkAAAAAAAcAAAAhABoAAAAAAAgAAAAiABkAAAABAAcAAAAiABoAAAABAAgAAAAlABkAAAACAAcAAAAlABoAAAACAAgAAAAjABkAAAABAAcAAAAjABoAAAABAAgAAAAkABkAAAABAAcAAAAkABoAAAABAAgAAAAoABwAAAAEAAUAAAApABwAAAAFAAUAAAAqABwAAAAGAAUAAAAqABoAAAAFAAkAAAAqABsAAAAFAAoAAAArACAAAAACAAYAAAAsACAAAAACAAYAAAAtAB8AAAAHAAwAAAAtACAAAAAJAAwAAAAuAB4AAAAIAAsAAAAqACAAAAACAAYAAAAqACEAAAAEAAQAAAArACEAAAAFAAQAAAAsACEAAAAGAAQAAAAtAB4AAAAHAAsAAAAtACEAAAAHAAwAAAAtACIAAAAHAAwAAAAtACMAAAAHAAwAAAAtACQAAAAHAAwAAAAtACUAAAAHAAwAAAAtACYAAAAHAAwAAAAtACcAAAAHAAwAAAAtACgAAAAHAAwAAAAtACkAAAAHAAwAAAAvAB4AAAAIAA0AAAAwAB4AAAAIAAsAAAAxAB4AAAAIAAsAAAAyAB4AAAAIAA0AAAAzAB4AAAAJAAsAAAAzAB8AAAAHAAwAAAAzACAAAAAHAAwAAAAzACEAAAAJAAwAAAAzACIAAAAHAA0AAAA0ACIAAAAIAAsAAAA1ACIAAAAIAAsAAAA3ACIAAAAIAAsAAAA4ACIAAAAIAA0AAAA5ACIAAAAIAA0AAAA=")
+tile_set = ExtResource("1_hh0fu")
+
+[node name="Ladders" type="TileMapLayer" parent="." unique_id=1300896298]
+tile_set = ExtResource("1_hh0fu")
+
+[node name="DeadPerson" type="Node2D" parent="." unique_id=204650097]
+position = Vector2(38, 382)
+script = ExtResource("8_runner")
+
+[node name="Body" type="Sprite2D" parent="DeadPerson" unique_id=1085567055]
+position = Vector2(0, -6)
+rotation = 1.5708
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("9_idle")
+
+[node name="Label" type="Label" parent="DeadPerson" unique_id=1391553250]
+offset_left = -48.0
+offset_top = -46.0
+offset_right = 48.0
+offset_bottom = -18.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("10_font")
+theme_override_font_sizes/font_size = 16
+text = "RUN 1"
+horizontal_alignment = 1
+
+[node name="Player" parent="." unique_id=1164997951 instance=ExtResource("4_08kqv")]
+position = Vector2(56, 374)
+
+[node name="TouchControls" parent="." unique_id=1380922764 instance=ExtResource("6_hsdmi")]
+
+[node name="CardReveal" parent="." unique_id=1694141566 instance=ExtResource("7_ifa78")]
+
+[node name="TestLayer" type="CanvasLayer" parent="." unique_id=1141112094]
+layer = 3
+
+[node name="Root" type="Control" parent="TestLayer" unique_id=174336855]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = 16.0
+offset_right = 9.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Play" type="Button" parent="TestLayer/Root" unique_id=65226723]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -116.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 56.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("10_font")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_test")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_test")
+theme_override_styles/hover = SubResource("StyleBoxFlat_test")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_test")
+text = "PLAY"
+script = ExtResource("11_test")
+
+[node name="AutoPlay" type="Node2D" parent="." unique_id=884122301]
+script = ExtResource("12_auto")

@@ -18,7 +18,7 @@ animations = [{
 "texture": ExtResource("9_w4")
 }],
 "loop": 0,
-"name": &"fall",
+"name": &"falling",
 "speed": 8.0
 }, {
 "frames": [{
@@ -43,7 +43,7 @@ animations = [{
 "texture": ExtResource("10_w5")
 }],
 "loop": 0,
-"name": &"jump",
+"name": &"jumping",
 "speed": 8.0
 }, {
 "frames": [{

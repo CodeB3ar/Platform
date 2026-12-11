@@ -1,46 +1,57 @@
 extends CharacterBody2D
 
-# Player movement, adapted from the tutorial.
-# This is a side view: left and right on the ground, Space to jump.
+# Movement: the Godot docs "basic movement template" for CharacterBody2D.
+# Animation choice: the 2D Platformer Demo from the Godot demo projects (MIT).
+# Climbing: "Learn Godot 4 by Making a 2D Platformer — Part 5",
+# by Christinec_dev (dev.to). Gravity is off while on a ladder.
+# Only the speed values and the action names are changed for this game.
 
-const MAX_SPEED := 100.0
-const GRAVITY := 800.0
-const JUMP_VELOCITY := -240.0
+const SPEED = 100.0
+const JUMP_VELOCITY = -240.0
+const CLIMB_SPEED = 60.0
 
-@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
-
-var last_direction := Vector2.RIGHT
+@onready var sprite := $AnimatedSprite2D
 
 
 func _physics_process(delta: float) -> void:
-	# Gravity pulls the player down while it is in the air.
-	if not is_on_floor():
-		velocity.y += GRAVITY * delta
+	if Global.is_climbing:
+		velocity.y = Input.get_axis("climb_up", "climb_down") * CLIMB_SPEED
+	else:
+		if not is_on_floor():
+			velocity += get_gravity() * delta
 
-	# Space jumps, but only from the ground.
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+		if Input.is_action_just_pressed("jump") and is_on_floor():
+			velocity.y = JUMP_VELOCITY
 
-	# The tutorial reads four actions here. This game needs only two.
 	var direction := Input.get_axis("move_left", "move_right")
-	velocity.x = direction * MAX_SPEED
+	if direction:
+		velocity.x = direction * SPEED
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+
+	if not is_zero_approx(velocity.x):
+		if velocity.x > 0.0:
+			sprite.scale.x = 1.0
+		else:
+			sprite.scale.x = -1.0
 
 	move_and_slide()
 
-	if direction != 0.0:
-		last_direction.x = direction
-		sprite.flip_h = direction < 0.0
-
-	_play_animation(direction)
+	var animation := get_new_animation()
+	if animation != sprite.animation:
+		sprite.play(animation)
 
 
-func _play_animation(direction: float) -> void:
-	var wanted := "idle"
-
-	if not is_on_floor():
-		wanted = "jump" if velocity.y < 0.0 else "fall"
-	elif direction != 0.0:
-		wanted = "walk"
-
-	if sprite.animation != wanted:
-		sprite.play(wanted)
+func get_new_animation() -> String:
+	var animation_new: String
+	if is_on_floor():
+		if absf(velocity.x) > 0.1:
+			animation_new = "run"
+		else:
+			animation_new = "idle"
+	else:
+		if velocity.y > 0.0:
+			animation_new = "falling"
+		else:
+			animation_new = "jumping"
+	return animation_new
